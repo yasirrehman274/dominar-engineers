@@ -84,3 +84,17 @@ export type {
   VisitorStats,
   VisitorStatus,
 } from "@/types/visitor"
+
+export type {
+  KeyHandoverStatus,
+  Vehicle,
+  VehicleFilters,
+  VehicleInput,
+  VehicleKeyHandover,
+  VehicleKeyHandoverInput,
+  VehicleKeyReturnInput,
+  VehicleKeyStatus,
+  VehicleReading,
+  VehicleReadingInput,
+  VehicleStats,
+} from "@/types/vehicle"

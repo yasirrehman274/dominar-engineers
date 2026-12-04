@@ -7,11 +7,13 @@ import { employees } from "@/data/employees"
 import { networkDeviceTypes } from "@/data/networkDeviceTypes"
 import { networkDevices } from "@/data/networkDevices"
 import { parcels } from "@/data/parcels"
+import { vehicles } from "@/data/vehicles"
 import { visitors } from "@/data/visitors"
 import {
   ASSETS_SEED_VERSION,
   ASSET_ASSIGNMENTS_SEED_VERSION,
   STORAGE_KEYS,
+  VEHICLES_SEED_VERSION,
 } from "@/lib/constants"
 import { createCrudService } from "@/services/crud.service"
 import type {
@@ -24,6 +26,9 @@ import type {
   NetworkDevice,
   NetworkDeviceType,
   Parcel,
+  Vehicle,
+  VehicleKeyHandover,
+  VehicleReading,
   Visitor,
 } from "@/types"
 
@@ -91,4 +96,23 @@ export const parcelStore = createCrudService<Parcel>(
   STORAGE_KEYS.parcels,
   "pcl",
   parcels
+)
+
+export const vehicleStore = createCrudService<Vehicle>(
+  STORAGE_KEYS.vehicles,
+  "veh",
+  vehicles,
+  { seedVersion: VEHICLES_SEED_VERSION }
+)
+
+export const vehicleKeyHandoverStore = createCrudService<VehicleKeyHandover>(
+  STORAGE_KEYS.vehicleKeyHandovers,
+  "vkh",
+  []
+)
+
+export const vehicleReadingStore = createCrudService<VehicleReading>(
+  STORAGE_KEYS.vehicleReadings,
+  "vrd",
+  []
 )

@@ -4,9 +4,11 @@ import type {
   AssignmentStatus,
   DeviceOwnership,
   EmployeeStatus,
+  KeyHandoverStatus,
   NetworkAccess,
   ParcelStatus,
   RecordStatus,
+  VehicleKeyStatus,
   VisitorStatus,
 } from "@/types"
 
@@ -63,6 +65,16 @@ export const DEVICE_OWNERSHIP_TONES: Record<DeviceOwnership, StatusTone> = {
 export const NETWORK_ACCESS_TONES: Record<NetworkAccess, StatusTone> = {
   Allowed: "success",
   Blocked: "danger",
+}
+
+export const VEHICLE_KEY_STATUS_TONES: Record<VehicleKeyStatus, StatusTone> = {
+  Available: "success",
+  Issued: "info",
+}
+
+export const KEY_HANDOVER_STATUS_TONES: Record<KeyHandoverStatus, StatusTone> = {
+  Active: "info",
+  Returned: "success",
 }
 
 /** Fallback so ad-hoc statuses still render sensibly. */

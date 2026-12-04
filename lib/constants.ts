@@ -5,9 +5,11 @@ import type {
   AssignmentStatus,
   DeviceOwnership,
   EmployeeStatus,
+  KeyHandoverStatus,
   NetworkAccess,
   ParcelStatus,
   RecordStatus,
+  VehicleKeyStatus,
   VisitorStatus,
 } from "@/types"
 
@@ -20,6 +22,9 @@ export const ASSETS_SEED_VERSION = "2026-12-02-laptops-xlsx-v3-assignments-clear
 /** Bump when `data/assetAssignments.ts` changes so browsers drop stale history. */
 export const ASSET_ASSIGNMENTS_SEED_VERSION = "2026-12-02-clear-assignments"
 
+/** Bump when `data/vehicles.ts` is replaced so browsers drop stale vehicle records. */
+export const VEHICLES_SEED_VERSION = "2026-12-04-cars-xlsx-v1"
+
 export const STORAGE_KEYS = {
   employees: `${STORAGE_PREFIX}:employees`,
   departments: `${STORAGE_PREFIX}:departments`,
@@ -31,6 +36,9 @@ export const STORAGE_KEYS = {
   networkDeviceTypes: `${STORAGE_PREFIX}:network-device-types`,
   visitors: `${STORAGE_PREFIX}:visitors`,
   parcels: `${STORAGE_PREFIX}:parcels`,
+  vehicles: `${STORAGE_PREFIX}:vehicles`,
+  vehicleKeyHandovers: `${STORAGE_PREFIX}:vehicle-key-handovers`,
+  vehicleReadings: `${STORAGE_PREFIX}:vehicle-readings`,
   settings: `${STORAGE_PREFIX}:settings`,
 } as const
 
@@ -85,6 +93,10 @@ export const ASSET_CONDITIONS: AssetCondition[] = [
 ]
 
 export const ASSIGNMENT_STATUSES: AssignmentStatus[] = ["Active", "Returned"]
+
+export const VEHICLE_KEY_STATUSES: VehicleKeyStatus[] = ["Available", "Issued"]
+
+export const KEY_HANDOVER_STATUSES: KeyHandoverStatus[] = ["Active", "Returned"]
 
 export const VISITOR_STATUSES: VisitorStatus[] = ["Expected", "Inside", "Left"]
 

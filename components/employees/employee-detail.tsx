@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { BoxesIcon, HistoryIcon, Network, PencilIcon } from "lucide-react"
+import { BoxesIcon, HistoryIcon, KeyRoundIcon, Network, PencilIcon } from "lucide-react"
 
 import { DetailList } from "@/components/shared/detail-list"
 import { EmptyState } from "@/components/shared/empty-state"
@@ -29,12 +29,14 @@ import { useAssets, useDepartments, useDesignations, useNetworkDeviceTypes } fro
 import { getEmployeeById } from "@/services/employee.service"
 import { getAssignmentsByEmployee } from "@/services/assetAssignment.service"
 import { getNetworkDevicesByEmployee } from "@/services/network.service"
+import { getKeyHandoversByEmployee, getVehicles } from "@/services/vehicle.service"
 import { STORAGE_KEYS } from "@/lib/constants"
 import { formatDate, initialsOf, isSameIsoDay, todayIso, yearsSince } from "@/lib/format"
 import {
   ASSIGNMENT_STATUS_TONES,
   DEVICE_OWNERSHIP_TONES,
   EMPLOYEE_STATUS_TONES,
+  KEY_HANDOVER_STATUS_TONES,
   NETWORK_ACCESS_TONES,
 } from "@/lib/status-tone"
 import type { Employee } from "@/types"
@@ -92,12 +94,23 @@ export function EmployeeDetail({ id }: { id: string }) {
   } = useCollection(() => getNetworkDevicesByEmployee(id), {
     storageKey: STORAGE_KEYS.networkDevices,
   })
+  const {
+    data: keyHandovers,
+    loading: keysLoading,
+  } = useCollection(() => getKeyHandoversByEmployee(id), {
+    storageKey: STORAGE_KEYS.vehicleKeyHandovers,
+  })
+  const { data: vehicleList } = useQuery(() => getVehicles(), {
+    storageKey: STORAGE_KEYS.vehicles,
+    initialData: [],
+  })
   const departments = useDepartments()
   const designations = useDesignations()
   const assets = useAssets()
   const deviceTypes = useNetworkDeviceTypes()
 
   const assetById = assets.byId
+  const vehicleById = new Map(vehicleList.map((vehicle) => [vehicle.id, vehicle]))
   const companyDeviceCount = networkDevices.filter((device) => device.ownership === "Company").length
   const personalDeviceCount = networkDevices.length - companyDeviceCount
 
@@ -421,6 +434,73 @@ export function EmployeeDetail({ id }: { id: string }) {
                   </TableBody>
                 </Table>
               </>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-base">
+              <KeyRoundIcon className="size-4 text-muted-foreground" />
+              Vehicle Key History
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            {keysLoading ? (
+              <TableSkeleton rows={3} columns={5} />
+            ) : keyHandovers.length === 0 ? (
+              <EmptyState
+                icon={KeyRoundIcon}
+                title="No vehicle keys"
+                description="Vehicle key handovers will appear here once this employee receives a key."
+                className="border-dashed"
+              />
+            ) : (
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Vehicle</TableHead>
+                    <TableHead>Registration</TableHead>
+                    <TableHead>Given</TableHead>
+                    <TableHead>Returned</TableHead>
+                    <TableHead className="w-32">Status</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {keyHandovers.map((handover) => {
+                    const vehicle = vehicleById.get(handover.vehicleId)
+                    return (
+                      <TableRow key={handover.id}>
+                        <TableCell>
+                          {vehicle ? (
+                            <Link
+                              href={`/vehicles/${vehicle.id}`}
+                              className="font-medium hover:underline"
+                            >
+                              {vehicle.name}
+                            </Link>
+                          ) : (
+                            <span className="text-muted-foreground">Deleted vehicle</span>
+                          )}
+                        </TableCell>
+                        <TableCell className="font-mono text-xs text-muted-foreground">
+                          {vehicle?.registrationNumber ?? "—"}
+                        </TableCell>
+                        <TableCell>{formatDate(handover.givenDate)}</TableCell>
+                        <TableCell>
+                          {handover.returnedDate ? formatDate(handover.returnedDate) : "—"}
+                        </TableCell>
+                        <TableCell>
+                          <StatusBadge
+                            status={handover.status}
+                            tone={KEY_HANDOVER_STATUS_TONES[handover.status]}
+                          />
+                        </TableCell>
+                      </TableRow>
+                    )
+                  })}
+                </TableBody>
+              </Table>
             )}
           </CardContent>
         </Card>

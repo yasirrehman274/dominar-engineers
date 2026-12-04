@@ -2,6 +2,7 @@ import {
   BarChart3,
   Boxes,
   Building2,
+  Car,
   ClipboardList,
   HardDrive,
   LayoutDashboard,
@@ -44,6 +45,7 @@ export const primaryNavigation: NavigationEntry[] = [
     href: "/asset-assignments",
     icon: HardDrive,
   },
+  { title: "Vehicle Management", href: "/vehicles", icon: Car, matchNested: true },
   { title: "Network", href: "/network", icon: Network, matchNested: true },
   {
     title: "Reception",
